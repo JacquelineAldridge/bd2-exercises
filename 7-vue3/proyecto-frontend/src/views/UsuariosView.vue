@@ -7,6 +7,10 @@ const usuarios = ref([
     {id:3, username:'María', email: 'maria@hotmail.com', activo: false , sueldo: 1200000},
     {id:4, username:'Pedro', email: 'pedro@gmail.com', activo: true , sueldo: 1000000}
 ])
+
+function eliminar(id){
+    usuarios.value = usuarios.value.filter(user => user.id !== id)
+}
 </script>
 <template>
 <v-container>
@@ -20,6 +24,7 @@ const usuarios = ref([
            :email="user.email"
            :sueldo="user.sueldo"
            :activo="user.activo"
+           @eliminar="eliminar"
         />
         </v-col>
     </v-row>
