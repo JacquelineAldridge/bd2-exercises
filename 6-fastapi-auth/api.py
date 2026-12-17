@@ -17,7 +17,7 @@ app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
     allow_origins = ["http://localhost:5173"],
-    allow_methods=["POST","GET"],
+    allow_methods=["POST","GET","DELETE"],
     allow_headers=["*"]
 )
 Session = sessionmaker(engine)
@@ -51,7 +51,17 @@ def obtener_usuario_admin(
             detail="Se requieren permisos de administrador",
         )
     return usuario_actual
-    
+
+@app.delete("/usuarios/{id}", status_code=204, tags=["Usuarios"])
+def eliminar_usuario(id: int):
+    with Session() as session:
+        usuario = session.get(Usuario, id)
+        if not usuario:
+            raise HTTPException(status_code=404, detail = "Usuario no encontrado")
+        session.delete(usuario)
+        session.commit()
+        return {"mensaje": "Usuairo eliminado correctamente"}
+
 # Productos
 @app.get("/productos", status_code=200, tags=["Productos"])
 def listar_productos(usuario = Depends(obtener_usuario_actual)): 
