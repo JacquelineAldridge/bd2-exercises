@@ -4,6 +4,7 @@ from datetime import timedelta
 
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import selectinload, sessionmaker
 
@@ -12,10 +13,13 @@ from schemas import ProductoCreate, ProductoUpdate, CategoriaCreate, ProveedorCr
 from security import crear_access_token, crear_hash_password, verificar_password, verificar_token
 
 engine = create_engine("postgresql+psycopg:///productos")
-        # sqlite:///productos.sqlite3
-# from modelos import Base
-# Base.metadata.create_all(engine)
 app = FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins = ["http://localhost:5173"],
+    allow_methods=["POST","GET"],
+    allow_headers=["*"]
+)
 Session = sessionmaker(engine)
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/login")
